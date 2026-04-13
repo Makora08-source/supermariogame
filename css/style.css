@@ -1,0 +1,348 @@
+#pantalla{
+    position: absolute;
+    width: 900px;
+    height: 600px;
+    margin: 0 auto;
+    background-color: #5555ff; /* el color que tu creas apropiado */
+    border: 1px solid black;
+    z-index:-1;
+}
+
+#mario{
+    position:absolute;
+    top:515px;
+    left:300px;
+    width: 25px;
+    height: 35px;
+    background-image: url('../img/mario.png');
+    z-index:0;
+}
+#suelo{
+    position:absolute;
+    top:550px;
+    left:0px;
+    width: 100%;
+    height: 50px;
+    background-image: url('../img/suelo.png');
+    z-index: 1;
+}
+
+#nube{
+    position: absolute;
+  top: 22px;
+  left: 18px;
+  width: 120px;
+  height: 50px;
+  background-image: url('../img/nube.png');
+  z-index: 1;
+}
+#nube_pequeña{
+    position:absolute;
+    top: -19px;
+    left: 848px;
+    width: 79px;
+    height: 60px;
+    background-image: url('../img/nubepeque.png');
+    z-index:1;
+}
+#bicho{
+    position: absolute;
+  top: 516px;
+  left: 741px;
+  width: 36px;
+  height: 39px;
+  background-image: url('../img/bicho.png');
+  z-index: 1;
+}
+
+/* Clase base para enemigos dinámicos */
+.enemy{
+  position: absolute;
+  width: 36px;
+  height: 39px;
+  background-image: url('../img/bicho.png');
+  z-index: 2;
+}
+
+
+#caja1{
+    position: absolute;
+  top: 358px;
+  left: 440px;
+  width: 27px;
+  height: 32px;
+    background-image: url('../img/caja.png');
+}
+#caja2{
+    position: absolute;
+  top: 358px;
+  left: 784px;
+  width: 28px;
+  height: 31px;
+    background-image: url('../img/caja.png');
+}
+#caja3{
+    position: absolute;
+  top: 358px;
+  left: 840px;
+  width: 28px;
+  height: 33px;
+    background-image: url('../img/caja.png');
+}
+#caja4{
+    position: absolute;
+  top: 234px;
+  left: 816px;
+  width: 28px;
+  height: 32px;
+    background-image: url('../img/caja.png');
+}
+#ladrillo1{
+    position: absolute;
+  top: 358px;
+  left: 812px;
+  width: 28px;
+  height: 32px;
+    background-image: url('../img/ladrillo.png');
+}
+#ladrillo2{
+    position: absolute;
+  top: 358px;
+  left: 868px;
+  width: 28px;
+  height: 32px;
+    background-image: url('../img/ladrillo.png');
+}
+#ladrillo3{
+    position: absolute;
+    top: 358px;
+    left: 755px;
+    width: 29px;
+    height: 32px;
+    background-image: url('../img/ladrillo.png');
+}
+#cartel{
+    position: absolute;
+  top: 56px;
+  left: 300px;
+  width: 267px;
+  height: 160px;
+    background-image: url('../img/cartel.png');
+}
+#montana1{
+    position: absolute;
+  top: 365px;
+  left: -148px;
+  width: 395px;
+  height: 200px;
+    background-image: url('../img/montana.png');
+}
+#montana2{
+    position: absolute;
+  top: 467px;
+  left: 414px;
+  width: 280px;
+  height: 83px;
+    background-image: url('../img/montana.png');
+}
+#nube_pequeña2{
+    position: absolute;
+  top: 381px;
+  left: 192px;
+  width: 74px;
+  height: 60px;
+  background-image: url('../img/nubepeque.png');
+  z-index: 0;
+}
+
+#planta1{
+    position: absolute;
+  top: 510px;
+  left: 406px;
+  width: 117px;
+  height: 48px;
+    background-image: url('../img/planta.png');
+}
+#planta2{
+    position: absolute;
+  top: 511px;
+  left: 850px;
+  width: 50px;
+  height: 49px;
+    background-image: url('../img/planta.png');
+}
+
+/* Estado de muerte para Mario */
+#mario.dead{
+    /* girar y atenuar para indicar muerte; se usa !important para sobreescribir flips */
+    transform: rotate(180deg) !important;
+    opacity: 0.6;
+    filter: grayscale(100%);
+    transition: transform 0.6s, opacity 0.6s;
+}
+
+/* Animación de baile */
+@keyframes mario-dance {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(-6deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-6px) rotate(6deg); }
+ 100% { transform: translateY(0) rotate(0deg); }
+}
+
+#mario.dance{
+  animation: mario-dance 0.5s infinite;
+  /* asegurar que no sobrescriba la dirección cuando está bailando */
+}
+
+/* Perreo: movimiento más marcado de caderas */
+@keyframes mario-perreo {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); }
+  25% { transform: translateY(-4px) rotate(-6deg) translateX(-3px); }
+  50% { transform: translateY(0) rotate(0deg) translateX(0); }
+  75% { transform: translateY(-4px) rotate(6deg) translateX(3px); }
+ 100% { transform: translateY(0) rotate(0deg) translateX(0); }
+}
+
+#mario.perreo{
+  animation: mario-perreo 0.38s infinite ease-in-out;
+  /* un poco más visible que dance */
+  filter: saturate(1.2);
+}
+
+/* Parpadeo visual para invulnerabilidad */
+@keyframes invul-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+ 100% { opacity: 1; }
+}
+#mario.invulnerable{
+  animation: invul-blink 0.25s steps(2) infinite;
+}
+
+/* UI: boton y HUD */
+#ui{
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none; /* dejar que el botón gestione sus propios eventos */
+}
+
+#perreoBtn{
+  pointer-events: auto;
+  background: #ff3366;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+#perreoBtn[aria-pressed="true"]{
+  background: #ff5588;
+}
+
+#hud{
+  pointer-events: none;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  font-weight: bold;
+}
+
+#invulTimer{
+  background: rgba(0,0,0,0.4);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+#perreoBar{
+  width: 140px;
+  height: 10px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+#perreoFill{
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,#ff5588,#ff9944);
+  transition: width 0.12s linear;
+}
+
+/* Epic Goomba appearance */
+.epic-goomba{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%) translateY(-20px) scale(0.2) rotate(-6deg);
+  z-index: 9999;
+  pointer-events: none;
+  animation: goomba-epic 1400ms cubic-bezier(.2,.9,.2,1) forwards;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.6)) saturate(1.2);
+}
+
+@keyframes goomba-epic {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-60px) scale(0.2) rotate(-12deg); filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4)) saturate(1); }
+  40% { opacity: 1; transform: translateX(-50%) translateY(0px) scale(1.5) rotate(8deg); filter: drop-shadow(0 18px 22px rgba(255,80,80,0.12)) saturate(1.4) brightness(1.05); }
+  70% { transform: translateX(-50%) translateY(-6px) scale(0.95) rotate(-6deg); }
+  100% { transform: translateX(-50%) translateY(0px) scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.6)) saturate(1.2); }
+}
+
+/* small fade-out when removed */
+.epic-goomba.fade-out{ animation: goomba-fade 500ms ease-out forwards; }
+@keyframes goomba-fade { to { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(0.6); } }
+
+/* Aura dorada alrededor de Mario */
+.mario-aura{
+  box-shadow: 0 0 18px 6px rgba(255,215,0,0.95), 0 0 36px 14px rgba(255,200,50,0.25);
+  filter: drop-shadow(0 8px 14px rgba(255,200,60,0.35));
+  transition: box-shadow 180ms ease;
+  z-index: 5;
+}
+.mario-aura.pulse{
+  animation: aura-pulse 900ms ease-in-out infinite;
+}
+@keyframes aura-pulse{
+  0% { box-shadow: 0 0 10px 3px rgba(255,215,0,0.8); }
+  50% { box-shadow: 0 0 28px 10px rgba(255,215,0,0.95); }
+  100% { box-shadow: 0 0 10px 3px rgba(255,215,0,0.8); }
+}
+
+/* Onda dorada expandible */
+.gold-wave{
+  border-radius: 50%;
+  border: 4px solid rgba(255,215,0,0.95);
+  box-shadow: 0 6px 18px rgba(255,200,60,0.25), 0 0 30px rgba(255,220,120,0.12) inset;
+  background: radial-gradient(circle at center, rgba(255,240,180,0.25), rgba(255,215,0,0.03));
+  transform: scale(0);
+  opacity: 1;
+  animation: gold-wave-expand 700ms cubic-bezier(.2,.9,.2,1) forwards;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes gold-wave-expand{
+  0% { transform: scale(0.05); opacity: 1; }
+  60% { transform: scale(3.6); opacity: 0.9; }
+  100% { transform: scale(6.0); opacity: 0; }
+}
+
+/* Proyectil morado lanzado por Mario con G */
+.purple-shot{
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffb3ff, #9b2cff);
+  box-shadow: 0 6px 18px rgba(155,44,204,0.45), 0 0 14px rgba(155,44,204,0.6);
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 6;
+  transform: translateZ(0);
+}

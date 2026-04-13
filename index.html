@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SuperMario Move move</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+    </head>
+
+    <body>
+        <div id="pantalla">
+            <div id="suelo"></div>
+            <div id="nube"></div>
+            <div id="nube_pequeña"></div>
+            <div id="nube_pequeña2"></div>
+            <div id="bicho"></div>
+            <div id="caja1"></div>
+            <div id="caja2"></div>
+            <div id="caja3"></div>
+            <div id="caja4"></div>
+            <div id="cartel"></div>
+            <div id="nube_pequeña"></div>
+            <div id="ladrillo1"></div>
+            <div id="ladrillo2"></div>
+            <div id="ladrillo3"></div>
+            <div id="montana1"></div>
+            <div id="montana2"></div>
+            <div id="planta1"></div>
+            <div id="planta2"></div>
+            <div id="mario"></div>
+            <!-- UI: botón de perreo y HUD -->
+            <div id="ui">
+                <button id="perreoBtn" aria-pressed="false">Perreo</button>
+                <div id="hud">
+                    <span id="invulTimer" aria-live="polite" style="display:none"></span>
+                    <div id="killCounter" style="display:block; margin-top:6px; font-weight:bold; color:white; text-shadow:0 1px 2px rgba(0,0,0,0.6);">Kills: 0</div>
+                    <div id="perreoBar" style="display:none"><div id="perreoFill"></div></div>
+                </div>
+            </div>
+        </div>
+        <script src="js/move.js"></script>
+    </body>
+</html>
